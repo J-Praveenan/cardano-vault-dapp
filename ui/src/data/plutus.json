@@ -1,0 +1,85 @@
+{
+  "preamble": {
+    "title": "cardano/smart-contract",
+    "description": "Aiken contracts for project 'cardano/smart-contract'",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.21+42babe5"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "cardano_vault.cardano_vault.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/types~1types~1Datum"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/types~1types~1Redeemer"
+        }
+      },
+      "compiledCode": "59010301010029800aba2aba1aab9faab9eaab9dab9a48888896600264646644b30013370e900118031baa00189919912cc004cdc3a400060126ea801626464b3001300f0028acc004cdc3a400060166ea800e264b30013371e6eb8c03cc034dd50041bae300f3010300d37540031323322330020020012259800800c528456600266e3cdd71809000801c528c4cc008008c04c00500e20223758602060226022602260226022602260226022601c6ea8c04002cdd7180798069baa0018a50402c601c60186ea800e2c80522c8068dd7180680098051baa0058b2010300a001300a300b00130073754003164014600e002600e6010002600e00260066ea801e29344d9590011",
+      "hash": "d5e70f87a1c5b998eec5fee2b8eaac01fcb5d2e66da580e88ec2f3ea"
+    },
+    {
+      "title": "cardano_vault.cardano_vault.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "59010301010029800aba2aba1aab9faab9eaab9dab9a48888896600264646644b30013370e900118031baa00189919912cc004cdc3a400060126ea801626464b3001300f0028acc004cdc3a400060166ea800e264b30013371e6eb8c03cc034dd50041bae300f3010300d37540031323322330020020012259800800c528456600266e3cdd71809000801c528c4cc008008c04c00500e20223758602060226022602260226022602260226022601c6ea8c04002cdd7180798069baa0018a50402c601c60186ea800e2c80522c8068dd7180680098051baa0058b2010300a001300a300b00130073754003164014600e002600e6010002600e00260066ea801e29344d9590011",
+      "hash": "d5e70f87a1c5b998eec5fee2b8eaac01fcb5d2e66da580e88ec2f3ea"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "dataType": "bytes"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "types/types/Datum": {
+      "title": "Datum",
+      "anyOf": [
+        {
+          "title": "Datum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "owner",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "unlock_msg",
+              "$ref": "#/definitions/ByteArray"
+            }
+          ]
+        }
+      ]
+    },
+    "types/types/Redeemer": {
+      "title": "Redeemer",
+      "anyOf": [
+        {
+          "title": "Redeemer",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "msg",
+              "$ref": "#/definitions/ByteArray"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
